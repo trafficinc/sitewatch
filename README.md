@@ -3,7 +3,43 @@
 A standalone local deployment tracker for sites updated with SFTP (manually) designed for brochure sites or quick sites where you don't need a bunch of fluff (great for shared hosting sites). It keeps a content-hash baseline and lists what has changed since you last accepted an
 upload. It does not use Git history (so you can use git seperately without affecting this), contact a server, or upload anything.
 
-## Use in this project
+## Install once, use in multiple projects
+
+You can install Sitewatch globally for your user account and run it in any
+project folder. The executable does not need to live inside each project.
+Configuration and tracking remain per project: each initialized folder has its
+own `.sitewatchignore` and `.sitewatch/` baseline.
+
+With Go 1.22 or newer installed, run these commands from this source directory
+on macOS or Linux:
+
+```sh
+mkdir -p ~/.local/bin
+go build -o ~/.local/bin/sitewatch .
+```
+
+Make sure `~/.local/bin` is on your `PATH`. For macOS's default zsh shell, add
+this line to `~/.zshrc` (for Bash, use your shell's startup file):
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Open a new terminal, then initialize each site from its project root:
+
+```sh
+cd /path/to/your/site
+sitewatch init
+sitewatch watch
+```
+
+Use `sitewatch changes` to review pending changes and `sitewatch clear` after
+uploading. Repeat `sitewatch init` in each additional project you want to track.
+After initialization, commands also work from that project's subdirectories.
+To update the globally installed executable, rerun the build command from the
+updated source directory.
+
+## Use a project-local executable
 
 From the project root:
 
